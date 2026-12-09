@@ -47,7 +47,9 @@
 
 /**
  * Temml's own stylesheet, vendored. Generated from `temml/dist/Temml-Local.css`
- * with the two departures described above. Do not hand-edit.
+ * with the two departures described above. Do not hand-edit. It is the sheet of
+ * the Temml that kit and content-reader pin exactly, since the MathML is
+ * content-reader's and Temml renames its classes between patch releases.
  */
 const TEMML_BASE = `math {
   font-family: "Cambria Math", 'STIXTwoMath-Regular', 'NotoSansMath-Regular', math;
@@ -119,16 +121,21 @@ mover > :first-child {
 }
 
 @supports (-moz-appearance: none) {
-  /* \vec w/o italic correction for Firefox */
+  /* \\vec w/o italic correction for Firefox */
   .tml-vec {
     transform: scale(0.75)
   }
-  /* Fix \cancelto in Firefox */
+  /* Fix \\cancelto in Firefox */
   .ff-narrow {
     width: 0em;
   }
   .ff-nudge-left {
     margin-left: -0.2em;
+  }
+  /* Squash hidden mrows in \\bordermatrix. Messes with centering, but necessary to squash. */
+  .ff-squash mtd {
+    display: block;
+    height: 0;
   }
 }
 
@@ -185,7 +192,7 @@ mover > :first-child {
   }
 }
 
-/* \cancel & \phase use background images. Get them to print. */
+/* \\cancel & \\phase use background images. Get them to print. */
 menclose {
   -webkit-print-color-adjust: exact;  /* Chrome & Edge */
           print-color-adjust: exact;
@@ -326,16 +333,30 @@ menclose {
     margin-right: 0.03889em;
    }
 
-   /* Stretch \widetilde */
-  .tml-crooked-2 {
+   /* Stretch \\widetilde */
+  .tml-tilde-2 {
     transform: scale(2.0, 1.1)
   }
-  .tml-crooked-3 {
-    transform: scale(3.0, 1.3)
+  .tml-tilde-3 {
+    transform: scale(3.0, 1.1)
   }
-  .tml-crooked-4 {
-    transform: scale(4.0, 1.4)
+  .tml-tilde-4 {
+    transform: scale(4.0, 1.1)
   }
+  /* Stretch \\widehat */
+  .tml-hat-1 {
+    transform: scale(1.9, 1.0)
+  }
+  .tml-hat-2 {
+    transform: scale(3.9, 1.0)
+  }
+  .tml-hat-3 {
+    transform: scale(5.8, 1.0)
+  }
+  .tml-hat-4 {
+    transform: scale(7.8, 1.0)
+  }
+  
   /* set array cell justification */
   .tml-right {
     text-align: -webkit-right;
@@ -361,7 +382,7 @@ math > mrow {
 
 /* Default mtd top padding is 0.5ex per MathML-Core and user-agent CSS */
 /* We adjust for jot and small */
-mtable.tml-jot mtd {
+mtable.tml-jot > mtr > mtd {
   padding-top: 0.7ex;
   padding-bottom: 0.7ex;
 }
@@ -377,7 +398,7 @@ mtable.tml-small mtd {
   math > mrow { padding: 0 }
   /* Adjust Firefox spacing between array rows */
   mtd, mtable.tml-small mtd { padding-top: 0; padding-bottom: 0; }
-  mtable.tml-jot mtd { padding-top: 0.2ex; padding-bottom: 0.ex; }
+  mtable.tml-jot > mtr > mtd { padding-top: 0.2ex; padding-bottom: 0.2ex; }
 }
 
 /* AMS environment auto-numbering via CSS counter. */
