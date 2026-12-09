@@ -409,6 +409,14 @@ body {
  *    inline style beats any stylesheet rule. This restores Temml's own intent
  *    with the `!important` its rule lacks, scoped with `:has()` so unnumbered
  *    formulas keep MathML layout and stay centred.
+ *
+ * 3. `.math-display` is the box kit's `Render` draws around a display formula,
+ *    so a document whose `html` registration renders kit's `<Prose>` carries it.
+ *    A formula wider than its column scrolls inside that box rather than
+ *    widening the page, and the half em of room above and below, given back by
+ *    a negative margin, keeps a formula that fits drawn as it was. On a printed
+ *    page nothing scrolls, so there a formula wider than its column is cut at
+ *    the column's edge, where without the box it would run into the margin.
  */
 const UNIWEB_CORRECTIONS = `@supports (not (-moz-appearance: none)) {
   math mtd { padding-top: 0.5ex; padding-bottom: 0.5ex; }
@@ -416,6 +424,12 @@ const UNIWEB_CORRECTIONS = `@supports (not (-moz-appearance: none)) {
 math.tml-display:has(.tml-eqn) {
   display: block !important;
   width: 100%;
+}
+.math-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.5em;
+  margin-block: -0.5em;
 }`
 
 export const MATH_CSS = `${TEMML_BASE}\n${UNIWEB_CORRECTIONS}`
