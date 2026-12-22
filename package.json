@@ -55,7 +55,7 @@
     },
     "devDependencies": {
         "@testing-library/react": "^16.0.0",
-        "jsdom": "^25.0.0",
+        "jsdom": "^27.4.0",
         "vitest": "^4.1.7"
     }
 }
